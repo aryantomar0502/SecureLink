@@ -1,0 +1,16 @@
+root = "."
+tmp_dir = "tmp"
+
+[build]
+cmd = "go build -o tmp/securelink -buildvcs=false ./cmd/securelink"
+bin = "tmp/securelink"
+full_bin = "tmp/securelink"
+
+include_ext = ["go", "tpl", "tmpl", "html"]
+exclude_dir = ["tmp", "vendor", ".git"]
+
+[log]
+time = true
+
+[screen]
+clear_on_rebuild = true

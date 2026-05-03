@@ -1,0 +1,66 @@
+services:
+  backend:
+    build:
+      context: ../../server
+      dockerfile: ../docker/prod/go.Dockerfile
+    container_name: securelink-backend
+    environment:
+      VALKEY_ADDR: "valkey:6379"
+      PORT: "8080"
+      CHROME_URL: "ws://chrome:9222"
+    depends_on:
+      valkey:
+        condition: service_healthy
+      chrome:
+        condition: service_started
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    networks:
+      - securelink-net
+
+  chrome:
+    image: chromedp/headless-shell:latest
+    container_name: securelink-chrome
+    restart: unless-stopped
+    networks:
+      - securelink-net
+
+  web:
+    build:
+      context: ../..
+      dockerfile: ./docker/prod/web.Dockerfile
+    container_name: securelink-web
+    depends_on:
+      backend:
+        condition: service_started
+    ports:
+      - "3000:80"
+    restart: unless-stopped
+    networks:
+      - securelink-net
+
+  valkey:
+    image: valkey/valkey:8.0
+    container_name: securelink-valkey
+    ports:
+      - "6379:6379"
+    volumes:
+      - valkey_data:/data
+      - ./valkey.conf:/usr/local/etc/valkey.conf:ro
+    command: ["valkey-server", "/usr/local/etc/valkey.conf"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "-h", "localhost", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+    networks:
+      - securelink-net
+
+networks:
+  securelink-net:
+    driver: bridge
+
+volumes:
+  valkey_data:

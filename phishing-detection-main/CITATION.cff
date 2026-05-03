@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software in academic work, please cite it as below."
+title: "SecureLink: Phishing Detection"
+type: software
+authors:
+  - family-names: K P
+    given-names: Aryan
+repository-code: "https://github.com/aryantomar/phishing-detection"
+url: "https://github.com/aryantomar/phishing-detection"
+license: MIT
+keywords:
+  - phishing-detection
+  - cybersecurity
+  - machine-learning
+  - web-security
+abstract: >
+  Securelink is an open-source phishing domain detection system that analyzes URLs to identify malicious websites.
+  The project is intended for research, educational, and defensive security use.
+preferred-citation:
+  type: software
+  authors:
+    - family-names: K P
+      given-names: Aryan
+  title: "SecureLink: Phishing Detection"
+  year: 2026
+  url: "https://github.com/aryantomar/phishing-detection"

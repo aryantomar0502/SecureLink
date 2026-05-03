@@ -1,0 +1,7 @@
+# SecureLink robots.txt
+
+User-agent: *
+Disallow: /admin
+Disallow: /admin/
+
+Sitemap: https://securelink.xorwave.com/sitemap.xml
